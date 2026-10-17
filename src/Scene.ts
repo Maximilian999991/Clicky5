@@ -1,14 +1,39 @@
 import { SimpleBox, TextBox, getColor } from "./box.js";
+import { Game } from "./Game.js";
 import { TabBar } from "./TabBar.js";
 import { Title } from "./Title.js";
 
+let game: Game;
 export class Home {
 	background: SimpleBox = new SimpleBox(getColor(0.5));
 	text1: TextBox = new TextBox();
 	text2: TextBox = new TextBox();
+	texts: TextBox[] = [];
 
-	constructor() {
-		this.text1.text = "Click Me"
+	constructor(_game: Game) {
+		this.text1.text = "Click Me";
+		game = _game;
+
+		mouse.addEvent("all", "LeftDown", (event) => {
+			const bg = this.background;
+			if (
+				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
+				Math.abs(mouse.pos.y + myctx.height() * 0.5 - bg.pos.y - bg.size.y * 0.5) < bg.size.y * 0.5
+			) {
+				const rvec = new vec2(Math.random() * 10 - 5, Math.random() * 10 - 5);
+				this.background.velocityPos = this.background.velocityPos.add(rvec);
+				this.background.velocitySize = this.background.velocitySize.sub(rvec.mul(rvec.normalize()));
+				this.text1.velocityPos = this.text1.velocityPos.add(rvec);
+				this.text2.velocityPos = this.text2.velocityPos.add(rvec);
+
+				const t = new TextBox();
+				t.text = "+1";
+				t.smoothPos = event.pos.add(myctx.size2());
+				t.velocityPos.x = rvec.x * 0.5;
+				t.velocityPos.y = rvec.y * 0.5 - 5;
+				this.texts.push(t);
+			}
+		});
 	}
 
 	update(tabbar: TabBar, title: Title) {
@@ -37,7 +62,7 @@ export class Home {
 		const bg = this.background;
 
 		const t2 = this.text2;
-		t2.text = "Test1: 1234";
+		t2.text = "Coin: " + (game ? game.coin.toFixed() : "Undefined");
 
 		const t1 = this.text1;
 		t1.textSize = textSize;
@@ -46,9 +71,21 @@ export class Home {
 			t1.smoothTextSize = textSize * bg.smoothSize.div(bg.size).length();
 			t1.velocityTextSize = 0;
 		}
-		
+
 		bg.render(dt);
 		t2.render(dt);
 		t1.render(dt);
+
+		for (let i = 0; i < this.texts.length; i++) {
+			const t = this.texts[i];
+
+			t.textSize = textSize;
+			t.velocityPos.y += dt * 20;
+			t.smoothPos = t.smoothPos.add(t.velocityPos.mul(dt * 10));
+			t.pos = t.smoothPos.add(t.velocityPos.mul(10));
+
+			t.render(dt);
+		}
+		this.texts.filter((v) => v.smoothPos.y > myctx.size()[1]);
 	}
 }

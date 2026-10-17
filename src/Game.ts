@@ -1,15 +1,3 @@
-interface GameData {
-	coin: number;
-
-	upgrades: {
-		multi: number;
-	};
-
-	stats: {
-		clicked: number;
-	};
-}
-
 export class Game {
 	coin: number = 0;
 	
@@ -30,7 +18,7 @@ export class Game {
 	}
 
 	fromJSON(string: string): void {
-		const data: Partial<GameData> = JSON.parse(string);
+		const data: Partial<any> = JSON.parse(string);
 		Object.assign(this, data);
 	}
 }

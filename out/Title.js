@@ -3,8 +3,8 @@ export class Title {
     background = new SimpleBox(getColor(0.5));
     title = new TextBox();
     counters = [];
-    constructor() {
-        this.counters.push({ s: true, box: new TextBox(), fn: () => "Test1: 1234" });
+    constructor(game) {
+        this.counters.push({ s: true, box: new TextBox(), fn: () => "Coin: " + game.coin.toFixed(0) });
         this.counters.push({ s: true, box: new TextBox(), fn: () => "Test2: 1234" });
         this.counters.push({ s: true, box: new TextBox(), fn: () => "Test3: 1234" });
     }

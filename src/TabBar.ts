@@ -39,8 +39,8 @@ export class TabBar {
 		mouse.addEvent("all", "LeftDown", (event) => {
 			const bg = this.background;
 			if (
-				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x) < bg.size.x &&
-				Math.abs(mouse.pos.y + myctx.height() * 0.5 - bg.pos.y) < bg.size.y
+				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
+				Math.abs(mouse.pos.y + myctx.height() * 0.5 - bg.pos.y - bg.size.y * 0.5) < bg.size.y * 0.5
 			) {
 				klicked = true;
 				check(event);

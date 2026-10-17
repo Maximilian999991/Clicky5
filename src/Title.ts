@@ -1,12 +1,13 @@
 import { SimpleBox, TextBox, getColor, transparent } from "./box.js";
+import { Game } from "./Game.js";
 
 export class Title {
 	background: SimpleBox = new SimpleBox(getColor(0.5));
 	title: TextBox = new TextBox();
 	counters: { s: boolean; box: TextBox; fn: () => string }[] = [];
 
-	constructor() {
-		this.counters.push({ s: true, box: new TextBox(), fn: () => "Test1: 1234" });
+	constructor(game: Game) {
+		this.counters.push({ s: true, box: new TextBox(), fn: () => "Coin: " + game.coin.toFixed(0) });
 		this.counters.push({ s: true, box: new TextBox(), fn: () => "Test2: 1234" });
 		this.counters.push({ s: true, box: new TextBox(), fn: () => "Test3: 1234" });
 	}
