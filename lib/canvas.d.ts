@@ -7,6 +7,7 @@ export interface MyCtx {
 	width: () => number;
 	height: () => number;
 	size: () => [number, number];
+	size2: () => { x: number; y: number };
 
 	stroke: (color: string) => void;
 	fill: (color: string) => void;
@@ -38,5 +39,5 @@ export interface MyCtx {
 			size?: number;
 			family?: string;
 		},
-	) => [number,number];
+	) => [number, number];
 }

@@ -1,3 +1,5 @@
+type iVec2 = vec2 | { x: number, y: number };
+
 export class vec2 {
 	x: number;
 	y: number;
@@ -6,12 +8,12 @@ export class vec2 {
 	constructor(x: number, y: number);
 	constructor(vec: vec2);
 
-	add(v: vec2): vec2;
-	sub(v: vec2): vec2;
+	add(v: iVec2): vec2;
+	sub(v: iVec2): vec2;
 	mul(n: number): vec2;
-	mul(v: vec2): vec2;
+	mul(v: iVec2): vec2;
 	mul(x: number, y: number): vec2;
-	div(v: vec2 | number): vec2;
+	div(v: iVec2 | number): vec2;
 
 	length(): number;
 	normalize(): vec2;
@@ -19,10 +21,10 @@ export class vec2 {
 	get right(): vec2;
 	get left(): vec2;
 
-	dot(v: vec2): number;
+	dot(v: iVec2): number;
 
 	isNaN(): boolean;
-	set(vec: vec2): void;
+	set(vec: iVec2): void;
 	set(x: number, y: number): void;
 }
 
