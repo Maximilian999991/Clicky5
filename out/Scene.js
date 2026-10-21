@@ -8,7 +8,7 @@ export class Home {
     constructor(_game) {
         this.text1.text = "Click Me";
         game = _game;
-        mouse.addEvent("all", "LeftDown", (event) => {
+        mouse.addEvent("LeftDown", (event) => {
             const bg = this.background;
             if (Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
                 Math.abs(mouse.pos.y + myctx.height() * 0.5 - bg.pos.y - bg.size.y * 0.5) < bg.size.y * 0.5) {
@@ -17,8 +17,9 @@ export class Home {
                 this.background.velocitySize = this.background.velocitySize.sub(rvec.mul(rvec.normalize()));
                 this.text1.velocityPos = this.text1.velocityPos.add(rvec);
                 this.text2.velocityPos = this.text2.velocityPos.add(rvec);
+                _game.click();
                 const t = new TextBox();
-                t.text = "+1";
+                t.text = "+" + _game.clickPower();
                 t.smoothPos = event.pos.add(myctx.size2());
                 t.velocityPos.x = rvec.x * 0.5;
                 t.velocityPos.y = rvec.y * 0.5 - 5;

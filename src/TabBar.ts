@@ -36,7 +36,7 @@ export class TabBar {
 			this.t = low.i + low.dx / length;
 		};
 
-		mouse.addEvent("all", "LeftDown", (event) => {
+		mouse.addEvent("LeftDown", (event) => {
 			const bg = this.background;
 			if (
 				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
@@ -46,14 +46,14 @@ export class TabBar {
 				check(event);
 			}
 		});
-		mouse.addEvent("all", "LeftUp", (event) => {
+		mouse.addEvent("LeftUp", (event) => {
 			if (klicked) {
 				check(event);
 			}
 			klicked = false;
 			this.t = Math.round(this.t);
 		});
-		mouse.addEvent("all", "Move", (event) => {
+		mouse.addEvent("Move", (event) => {
 			if (klicked) {
 				check(event);
 			}

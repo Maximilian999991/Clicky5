@@ -11,10 +11,10 @@ export class Home {
 	texts: TextBox[] = [];
 
 	constructor(_game: Game) {
-		this.text1.text = "Click Me";
 		game = _game;
+		this.text1.text = "Click Me";
 
-		mouse.addEvent("all", "LeftDown", (event) => {
+		mouse.addEvent("LeftDown", (event) => {
 			const bg = this.background;
 			if (
 				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
@@ -26,8 +26,10 @@ export class Home {
 				this.text1.velocityPos = this.text1.velocityPos.add(rvec);
 				this.text2.velocityPos = this.text2.velocityPos.add(rvec);
 
+				game.click();
+
 				const t = new TextBox();
-				t.text = "+1";
+				t.text = "+" + game.clickPower();
 				t.smoothPos = event.pos.add(myctx.size2());
 				t.velocityPos.x = rvec.x * 0.5;
 				t.velocityPos.y = rvec.y * 0.5 - 5;
@@ -62,7 +64,7 @@ export class Home {
 		const bg = this.background;
 
 		const t2 = this.text2;
-		t2.text = "Coin: " + (game ? game.coin.toFixed() : "Undefined");
+		t2.text = "Coin: " + game.coin.toFixed();
 
 		const t1 = this.text1;
 		t1.textSize = textSize;
