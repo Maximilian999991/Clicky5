@@ -16,7 +16,6 @@ export class Mouse {
 	events: Map<
 		number,
 		{
-			type: "all" | "once";
 			inputType: InputType;
 			fn: EventFunction;
 		}
@@ -26,7 +25,7 @@ export class Mouse {
 
 	constructor();
 
-	addEvent(type: "all" | "once", inputType: InputType, fn: EventFunction): number;
+	addEvent(inputType: InputType, fn: EventFunction): number;
 	deleteEvent(id: number): void;
 
 	set onLeftDown(callback: EventFunction);
@@ -38,14 +37,5 @@ export class Mouse {
 	set onScroll(callback: EventFunction);
 	set onMove(callback: EventFunction);
 
-	set onceLeftDown(callback: EventFunction);
-	set onceMiddleDown(callback: EventFunction);
-	set onceRightDown(callback: EventFunction);
-	set onceLeftUp(callback: EventFunction);
-	set onceMiddleUp(callback: EventFunction);
-	set onceRightUp(callback: EventFunction);
-	set onceScroll(callback: EventFunction);
-	set onceMove(callback: EventFunction);
-
-	set lock(value: boolean);
+	set lock(value: boolean | undefined);
 }

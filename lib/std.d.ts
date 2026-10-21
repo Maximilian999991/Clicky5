@@ -6,7 +6,7 @@ export class vec2 {
 
 	constructor();
 	constructor(x: number, y: number);
-	constructor(vec: vec2);
+	constructor(vec: iVec2);
 
 	add(v: iVec2): vec2;
 	sub(v: iVec2): vec2;
