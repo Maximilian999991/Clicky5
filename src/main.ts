@@ -22,7 +22,7 @@ function setupGame() {
 function renderWatermarke() {
 	myctx.drawText(
 		new Vec2(5, myctx.size()[1] - 5),
-		"Lib Verison: " + (LibVersion || "Undefined"),
+		"Clicky5 Sub Verison: " + version,
 		{
 			size: 12,
 			family: "monospace",
