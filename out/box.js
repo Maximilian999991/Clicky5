@@ -4,13 +4,13 @@ export function getColor(t, gamma = 2.2) {
 }
 export const transparent = "transparent";
 export class SimpleBox {
-    pos = new vec2(0, 0);
-    size = new vec2(0, 0);
+    pos = new Vec2(0, 0);
+    size = new Vec2(0, 0);
     color;
-    smoothPos = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-    velocityPos = new vec2(0, 0);
-    smoothSize = new vec2(0, 0);
-    velocitySize = new vec2(0, 0);
+    smoothPos = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+    velocityPos = new Vec2(0, 0);
+    smoothSize = new Vec2(0, 0);
+    velocitySize = new Vec2(0, 0);
     constructor(color) {
         this.color = color;
     }
@@ -23,16 +23,16 @@ export class SimpleBox {
     }
 }
 export class TextBox {
-    pos = new vec2(0, 0);
-    size = new vec2(0, 0);
+    pos = new Vec2(0, 0);
+    size = new Vec2(0, 0);
     text = "";
     textSize = 10;
     color;
     background;
-    smoothPos = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-    velocityPos = new vec2(0, 0);
-    smoothSize = new vec2(0, 0);
-    velocitySize = new vec2(0, 0);
+    smoothPos = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+    velocityPos = new Vec2(0, 0);
+    smoothSize = new Vec2(0, 0);
+    velocitySize = new Vec2(0, 0);
     smoothTextSize = 0;
     velocityTextSize = 0;
     constructor(textSize, color) {
@@ -54,9 +54,9 @@ export class TextBox {
     }
 }
 export class TextButton {
-    pos = new vec2(0, 0);
-    size = new vec2(0, 0);
-    padding = new vec2(10, 10);
+    pos = new Vec2(0, 0);
+    size = new Vec2(0, 0);
+    padding = new Vec2(10, 10);
     startClick = false;
     fn = {};
     id = [];
@@ -64,10 +64,10 @@ export class TextButton {
     textSize = 10;
     color;
     background;
-    smoothPos = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-    velocityPos = new vec2(0, 0);
-    smoothSize = new vec2(0, 0);
-    velocitySize = new vec2(0, 0);
+    smoothPos = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+    velocityPos = new Vec2(0, 0);
+    smoothSize = new Vec2(0, 0);
+    velocitySize = new Vec2(0, 0);
     smoothTextSize = 0;
     velocityTextSize = 0;
     constructor({ textSize, color, background } = {}) {

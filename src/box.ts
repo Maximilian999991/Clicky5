@@ -5,15 +5,15 @@ export function getColor(t: number, gamma: number = 2.2): string {
 export const transparent = "transparent";
 
 export class SimpleBox {
-	pos: vec2 = new vec2(0, 0);
-	size: vec2 = new vec2(0, 0);
+	pos: Vec2 = new Vec2(0, 0);
+	size: Vec2 = new Vec2(0, 0);
 
 	color?: string;
 
-	smoothPos: vec2 = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-	velocityPos: vec2 = new vec2(0, 0);
-	smoothSize: vec2 = new vec2(0, 0);
-	velocitySize: vec2 = new vec2(0, 0);
+	smoothPos: Vec2 = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+	velocityPos: Vec2 = new Vec2(0, 0);
+	smoothSize: Vec2 = new Vec2(0, 0);
+	velocitySize: Vec2 = new Vec2(0, 0);
 
 	constructor(color?: string) {
 		this.color = color;
@@ -33,8 +33,8 @@ export class SimpleBox {
 }
 
 export class TextBox {
-	pos: vec2 = new vec2(0, 0);
-	size: vec2 = new vec2(0, 0);
+	pos: Vec2 = new Vec2(0, 0);
+	size: Vec2 = new Vec2(0, 0);
 
 	text: string = "";
 	textSize: number = 10;
@@ -42,10 +42,10 @@ export class TextBox {
 	color: string;
 	background?: string;
 
-	smoothPos: vec2 = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-	velocityPos: vec2 = new vec2(0, 0);
-	smoothSize: vec2 = new vec2(0, 0);
-	velocitySize: vec2 = new vec2(0, 0);
+	smoothPos: Vec2 = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+	velocityPos: Vec2 = new Vec2(0, 0);
+	smoothSize: Vec2 = new Vec2(0, 0);
+	velocitySize: Vec2 = new Vec2(0, 0);
 	smoothTextSize: number = 0;
 	velocityTextSize: number = 0;
 
@@ -80,9 +80,9 @@ export class TextBox {
 }
 
 export class TextButton {
-	pos: vec2 = new vec2(0, 0);
-	size: vec2 = new vec2(0, 0);
-	padding: vec2 = new vec2(10, 10);
+	pos: Vec2 = new Vec2(0, 0);
+	size: Vec2 = new Vec2(0, 0);
+	padding: Vec2 = new Vec2(10, 10);
 
 	startClick: boolean = false;
 	fn: {
@@ -97,10 +97,10 @@ export class TextButton {
 	color: string;
 	background: string;
 
-	smoothPos: vec2 = new vec2(myctx.width() * 0.5, myctx.height() * 0.5);
-	velocityPos: vec2 = new vec2(0, 0);
-	smoothSize: vec2 = new vec2(0, 0);
-	velocitySize: vec2 = new vec2(0, 0);
+	smoothPos: Vec2 = new Vec2(myctx.width() * 0.5, myctx.height() * 0.5);
+	velocityPos: Vec2 = new Vec2(0, 0);
+	smoothSize: Vec2 = new Vec2(0, 0);
+	velocitySize: Vec2 = new Vec2(0, 0);
 	smoothTextSize: number = 0;
 	velocityTextSize: number = 0;
 
@@ -150,9 +150,7 @@ export class TextButton {
 		this.velocityTextSize =
 			this.velocityTextSize + (this.textSize - this.smoothTextSize - this.velocityTextSize * 10) * dt;
 
-		if (
-			this.startClick
-		) {
+		if (this.startClick) {
 			this.smoothPos = this.smoothPos.add(this.velocityPos.mul(dt * 100));
 			this.velocityPos = this.velocityPos.add(
 				this.pos.add(this.padding).sub(this.smoothPos).sub(this.velocityPos.mul(10)).mul(dt),

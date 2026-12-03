@@ -6,7 +6,6 @@ export class Keyboard {
 	events: Map<
 		number,
 		{
-			type: "all" | "once";
 			inputType: InputType;
 			fn: EventFunction;
 		}
@@ -15,14 +14,10 @@ export class Keyboard {
 	constructor();
 
 	check(code: string): boolean;
-	addEvent(type: "all" | "once", inputType: InputType, fn: EventFunction): number;
+	addEvent(inputType: InputType, fn: EventFunction): number;
 	deleteEvent(id: number): void;
 
 	set onKeyDown(callback: EventFunction);
 	set onKeyPressed(callback: EventFunction);
 	set onKeyUp(callback: EventFunction);
-
-	set onceKeyDown(callback: EventFunction);
-	set onceKeyPressed(callback: EventFunction);
-	set onceKeyUp(callback: EventFunction);
 }

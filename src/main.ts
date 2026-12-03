@@ -5,6 +5,8 @@ import { setup } from "./setup.js";
 import { TabBar } from "./TabBar.js";
 import { Title } from "./Title.js";
 
+const version = "3.12.2026"
+
 function setupGame() {
 	const game = new Game();
 	game.load();
@@ -12,13 +14,38 @@ function setupGame() {
 	setInterval(() => game.save(), 1000);
 	document.addEventListener("beforeunload", () => game.save());
 	document.addEventListener("visibilitychange", () => game.save());
-	
+
 	(window as any).game = game;
 	return game;
 }
 
+function renderWatermarke() {
+	myctx.drawText(
+		new Vec2(5, myctx.size()[1] - 5),
+		"Lib Verison: " + (LibVersion || "Undefined"),
+		{
+			size: 12,
+			family: "monospace",
+			align: "left",
+			baseline: "bottom",
+		},
+		{ color: "rgb(128, 128, 128)", outline: { color: "rgb(0, 0, 0)", width: 1 } },
+	);
+	myctx.drawText(
+		new Vec2(5, myctx.size()[1] - 17),
+		"Lib Verison: " + (LibVersion || "Undefined"),
+		{
+			size: 12,
+			family: "monospace",
+			align: "left",
+			baseline: "bottom",
+		},
+		{ color: "rgb(128, 128, 128)", outline: { color: "rgb(0, 0, 0)", width: 1 } },
+	);
+}
+
 async function main() {
-	await setup()
+	await setup();
 
 	const game = setupGame();
 
@@ -36,6 +63,7 @@ async function main() {
 		tabbar.render(1 / 60);
 		title.render(1 / 60);
 
+		renderWatermarke();
 		await myctx.render();
 	}
 }

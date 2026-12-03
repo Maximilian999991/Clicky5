@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Auto Watch",
+			"type": "shell",
+			"command": "npm run watch",
+			"runOptions": {
+				"runOn": "folderOpen"
+			},
+			"isBackground": true,
+			"presentation": {
+				"reveal": "silent",
+				"panel": "shared"
+			},
+		}
+	]
+}

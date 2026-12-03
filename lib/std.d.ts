@@ -1,51 +1,36 @@
-type iVec2 = vec2 | { x: number, y: number };
+type IVec2 = number | [number, number] | { x: number; y: number } | Vec2;
 
-export class vec2 {
+export class Vec2 {
 	x: number;
 	y: number;
 
 	constructor();
+	constructor(v: number);
 	constructor(x: number, y: number);
-	constructor(vec: iVec2);
+	constructor(x: [number, number]);
+	constructor(vec: Vec2);
 
-	add(v: iVec2): vec2;
-	sub(v: iVec2): vec2;
-	mul(n: number): vec2;
-	mul(v: iVec2): vec2;
-	mul(x: number, y: number): vec2;
-	div(v: iVec2 | number): vec2;
+	add(v: IVec2): Vec2;
+	add(x: number, y: number): Vec2;
+	sub(v: IVec2): Vec2;
+	sub(x: number, y: number): Vec2;
+	mul(v: IVec2): Vec2;
+	mul(x: number, y: number): Vec2;
+	div(v: IVec2): Vec2;
+	div(x: number, y: number): Vec2;
 
 	length(): number;
-	normalize(): vec2;
+	normalize(): Vec2;
 
-	get right(): vec2;
-	get left(): vec2;
+	get right(): Vec2;
+	get left(): Vec2;
 
-	dot(v: iVec2): number;
+	dot(v: IVec2): number;
+	dot(x: number, y: number): number;
 
 	isNaN(): boolean;
-	set(vec: iVec2): void;
+	set(v: IVec2): void;
 	set(x: number, y: number): void;
-}
-
-export class vec3 {
-	x: number;
-	z: number;
-	y: number;
-
-	constructor();
-	constructor(x: number, z: number, y: number);
-
-	add(v: vec3): vec3;
-	sub(v: vec3): vec3;
-	mul(v: vec3 | number): vec3;
-	div(v: vec3 | number): vec3;
-
-	length(): number;
-	normalize(): vec3;
-	dot(v: vec3): number;
-
-	isNaN(): boolean;
 }
 
 export const degToReg: number;
@@ -55,3 +40,7 @@ export function sin(deg: number): number;
 export function cos(deg: number): number;
 export function atan2(x: number, y: number): number;
 export function clamp(v: number, min: number, max: number): number;
+export function floor(v: number): number;
+export function ceil(v: number): number;
+export function lerp(start: number, ende: number, time: number): number;
+export function random(start: number, ende: number): number;

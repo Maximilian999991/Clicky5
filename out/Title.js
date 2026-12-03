@@ -17,8 +17,8 @@ export class Title {
         let height = padding;
         let width = padding * 2;
         const [tw, th] = myctx.measureText("Clicky5", { size: textSize });
-        t.pos = bg.pos.add(new vec2(padding, bg.size.y * 0.5 - th * 0.5));
-        t.size = new vec2(tw, th);
+        t.pos = bg.pos.add(new Vec2(padding, bg.size.y * 0.5 - th * 0.5));
+        t.size = new Vec2(tw, th);
         height = th;
         width += tw + padding;
         let height2 = 0;
@@ -27,22 +27,22 @@ export class Title {
             const t = this.counters[i];
             t.box.text = t.fn();
             const [tw, th] = myctx.measureText(t.box.text, { size: textSize2 });
-            t.box.pos = bg.pos.add(new vec2(width, height2 + padding * 0.5));
+            t.box.pos = bg.pos.add(new Vec2(width, height2 + padding * 0.5));
             if (t.s) {
                 t.box.textSize = textSize2;
-                t.box.size = new vec2(tw, th);
+                t.box.size = new Vec2(tw, th);
                 height2 += th;
                 width2 = Math.max(tw, width2);
             }
             else {
                 t.box.textSize = 0;
-                t.box.size = new vec2(0, 0);
+                t.box.size = new Vec2(0, 0);
             }
         }
         height = Math.max(height, height2) + padding;
         width = width + padding * 2 + width2;
-        bg.pos = new vec2(myctx.width() * 0.5 - width * 0.5, padding);
-        bg.size = new vec2(width, height);
+        bg.pos = new Vec2(myctx.width() * 0.5 - width * 0.5, padding);
+        bg.size = new Vec2(width, height);
         bg.render(dt);
         for (let i = 0; i < this.counters.length; i++) {
             const t = this.counters[i];

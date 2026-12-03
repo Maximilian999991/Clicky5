@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script type="module" src="../index.js?main=no"></script>
+</head>
+
+<body>
+	<script>
+		(async function main() {
+			console.log("Start");
+
+			while (!window.myctx) { await new Promise((res) => { setTimeout(res, 0) }); }
+			const myctx = window.myctx;
+
+			console.log(myctx);
+
+			function render() {
+				myctx.drawText(
+					myctx.size2(),
+					"Hello, World!",
+					{
+						size: 20,
+						align: "center",
+						baseline: "middle"
+					},
+					{
+						color: "white",
+						outline: {
+							size: 10,
+							color: "black"
+						}
+					}
+				)
+
+				myctx.render(render);
+			}
+			render();
+		})();
+	</script>
+</body>
+
+</html>

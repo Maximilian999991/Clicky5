@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script type="module" src="../index.js?main=no"></script>
+</head>
+
+<body>
+	<script>
+		(async function main() {
+			console.log("Start");
+
+			while (!window.myctx) { await new Promise((res) => { setTimeout(res, 0) }); }
+			const myctx = window.myctx;
+			const mouse = window.mouse;
+
+			console.log(myctx);
+			console.log(mouse);
+
+			let path = [[]];
+			mouse.addEvent("LeftDown", () => {
+				if (!(mouse.buttons.includes("Middle") || mouse.buttons.includes("Right"))) path = [[]];
+				else path.push([])
+			})
+			mouse.addEvent("Move", () => {
+				if (mouse.buttons.includes("Left")) {
+					path[path.length - 1].push(mouse.pos.add(myctx.size2()));
+				}
+			})
+
+			function render() {
+				myctx.clear();
+
+				const text = ["Mouse API", " - Left Drag to Draw", " - Hold Right so Multi Draw with Left", " - Display Mouse aktive Buttons"];
+				for (let i = 0; i < text.length; i++) {
+					myctx.drawText(
+						[10, (i == 0 ? 10 : 20) + i * 20],
+						text[i],
+						{
+							size: i == 0 ? 30 : 20,
+							align: "left",
+							baseline: "top"
+						},
+						{
+							color: "white",
+						}
+					)
+				}
+
+				for (let i = 0; i < path.length; i++) {
+					if (path[i].length > 0) myctx.strokeLines(path[i], { width: 3, color: "white" });
+				}
+				myctx.fillRect(mouse.pos.add(myctx.size2()).sub([5, 5]), [10, 10], { color: "white" });
+
+				myctx.fillRect([myctx.size2()[0] - 30, 10], [20, 40], { color: mouse.buttons.includes("Left") ? "red" : "white" })
+				myctx.fillRect([myctx.size2()[0] - 5, 10], [10, 20], { color: mouse.buttons.includes("Middle") ? "red" : "white" })
+				myctx.fillRect([myctx.size2()[0] + 10, 10], [20, 40], { color: mouse.buttons.includes("Right") ? "red" : "white" })
+
+				myctx.render(render);
+			}
+			render();
+		})();
+	</script>
+</body>
+
+</html>

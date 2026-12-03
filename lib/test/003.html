@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script type="module" src="../index.js?main=no"></script>
+</head>
+
+<body>
+	<script>
+		(async function main() {
+			console.log("Start");
+
+			while (!window.myctx) { await new Promise((res) => { setTimeout(res, 0) }); }
+			const myctx = window.myctx;
+			const keyboard = window.keyboard;
+
+			console.log(myctx);
+			console.log(keyboard);
+
+			let lastKey = "";
+			let pressed = 0;
+			keyboard.addEvent("KeyDown", (event) => {
+				lastKey = event.key;
+				pressed = performance.now();
+			})
+
+			function render() {
+				myctx.clear();
+
+				const text = ["Keyboard API", " - Display the last Key", " - Display in Red when Pressed Event is Fired", " - Show all aktive Key Codes"];
+				for (let i = 0; i < text.length; i++) {
+					myctx.drawText(
+						[10, (i == 0 ? 10 : 20) + i * 20],
+						text[i],
+						{
+							size: i == 0 ? 30 : 20,
+							align: "left",
+							baseline: "top"
+						},
+						{
+							color: "white",
+						}
+					)
+				}
+
+				myctx.drawText(
+					myctx.size2(),
+					lastKey,
+					{
+						size: 50,
+						align: "center",
+						baseline: "middle"
+					},
+					{
+						color: performance.now() - pressed < 50 ? "red" : "white",
+					}
+				)
+				myctx.drawText(
+					new Vec2(myctx.size2()).add(0, 100),
+					keyboard.keys.join(", "),
+					{
+						size: 20,
+						align: "center",
+						baseline: "middle"
+					},
+					{
+						color: "white",
+					}
+				)
+
+				myctx.render(render);
+			}
+			render();
+		})();
+	</script>
+</body>
+
+</html>

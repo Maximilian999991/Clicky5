@@ -62,13 +62,13 @@ export class TabBar {
             const b = this.buttons[i];
             const bx = b.box;
             const [tw, th] = myctx.measureText(b.name, { size: textSize });
-            bx.pos = new vec2(bg.pos.x + width + padding * 0.5, bg.pos.y + myctx.height() * 0.01);
+            bx.pos = new Vec2(bg.pos.x + width + padding * 0.5, bg.pos.y + myctx.height() * 0.01);
             bx.size.y = th + myctx.height() * 0.02;
             bx.size.x = tw + padding * 2;
             width += tw + padding * 3;
         }
-        bg.pos = new vec2(myctx.width() * 0.5 - width * 0.5, myctx.height() - padding - bg.size.y);
-        bg.size = new vec2(width, myctx.height() * 0.07);
+        bg.pos = new Vec2(myctx.width() * 0.5 - width * 0.5, myctx.height() - padding - bg.size.y);
+        bg.size = new Vec2(width, myctx.height() * 0.07);
         const low = this.buttons[Math.max(0, Math.floor(this.t))].box;
         let tt = this.t - Math.floor(this.t);
         if (tt < 0.5)

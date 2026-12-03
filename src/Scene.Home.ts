@@ -20,7 +20,7 @@ export class Home {
 				Math.abs(mouse.pos.x + myctx.width() * 0.5 - bg.pos.x - bg.size.x * 0.5) < bg.size.x * 0.5 &&
 				Math.abs(mouse.pos.y + myctx.height() * 0.5 - bg.pos.y - bg.size.y * 0.5) < bg.size.y * 0.5
 			) {
-				const rvec = new vec2(Math.random() * 10 - 5, Math.random() * 10 - 5);
+				const rvec = new Vec2(Math.random() * 10 - 5, Math.random() * 10 - 5);
 				this.background.velocityPos = this.background.velocityPos.add(rvec);
 				this.background.velocitySize = this.background.velocitySize.sub(rvec.mul(rvec.normalize()));
 				this.text1.velocityPos = this.text1.velocityPos.add(rvec);
@@ -44,12 +44,12 @@ export class Home {
 		const padding = myctx.height() * 0.03;
 		const t = Math.round(tabbar.t);
 
-		bg.pos = new vec2(myctx.width() * -t + padding, title.background.size.y + padding * 2);
-		bg.size = new vec2(
+		bg.pos = new Vec2(myctx.width() * -t + padding, title.background.size.y + padding * 2);
+		bg.size = new Vec2(
 			myctx.width() - padding * 2,
 			myctx.height() - title.background.size.y - tabbar.background.size.y - padding * 4,
 		);
-		this.text2.pos = new vec2(padding, title.background.size.y + padding * 2).add(bg.size.mul(0.5, 0.25));
+		this.text2.pos = new Vec2(padding, title.background.size.y + padding * 2).add(bg.size.mul(0.5, 0.25));
 
 		if (t == 0) {
 			title.counters[0].s = false;

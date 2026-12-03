@@ -1,16 +1,16 @@
-import type { vec2 } from "./std.d.ts";
+import type { Vec2 } from "./std.d.ts";
 
 export interface MouseAction {
-	pos: vec2;
-	vec: vec2;
+	pos: Vec2;
+	vec: Vec2;
 	scroll: number;
 }
 
 export type InputType = "LeftDown" | "MiddleDown" | "RightDown" | "LeftUp" | "MiddleUp" | "RightUp" | "Scroll" | "Move";
-export type EventFunction = (event: MouseAction, mouse: Mouse) => void | boolean;
+export type EventFunction = (event: MouseAction, mouse: Mouse) => void;
 
 export class Mouse {
-	pos: vec2;
+	pos: Vec2;
 	buttons: ("Left" | "Middle" | "Right")[];
 
 	events: Map<
